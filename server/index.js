@@ -48,8 +48,15 @@ const {
 } = require("./endpoints/utils/googleAgentSkillEndpoints");
 const { memoryEndpoints } = require("./endpoints/memory");
 const { httpLogger } = require("./middleware/httpLogger");
+const rateLimit = require("express-rate-limit");
 const app = express();
 const apiRouter = express.Router();
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: Number(process.env.CLOISTER_API_RATE_LIMIT_MAX || 600),
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 // body-parser buffers the body as one string, so this must stay under
 // V8's max string length (~512MB) or the parse can never succeed.
 const FILE_LIMIT = "500mb";
@@ -97,7 +104,7 @@ if (!!process.env.ENABLE_HTTPS) {
   require("@mintplex-labs/express-ws").default(app); // load WebSockets in non-SSL mode.
 }
 
-app.use("/api", apiRouter);
+app.use("/api", apiLimiter, apiRouter);
 systemEndpoints(apiRouter);
 themePalettesEndpoints(apiRouter);
 extensionEndpoints(apiRouter);

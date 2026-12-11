@@ -5,8 +5,8 @@ function isSupportedRepoProvider(request, response, next) {
   const { repo_platform = null } = request.params;
   if (!repo_platform || !REPO_PLATFORMS.includes(repo_platform))
     return response
-      .status(500)
-      .send(`Unsupported repo platform ${repo_platform}`);
+      .status(400)
+      .json({ error: "Unsupported repo platform." });
   next();
 }
 module.exports = { isSupportedRepoProvider };
