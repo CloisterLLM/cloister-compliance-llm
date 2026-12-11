@@ -1,4 +1,4 @@
-# Cloister Compliance LLM Trivy Ignore Policy
+# Cloister DocAssist Trivy Ignore Policy
 #
 # All 200+ fixable Critical/High vulnerabilities, 8 cloud-deployment misconfigs,
 # and the GitLab UI placeholder secret have been resolved in source & lockfiles.
