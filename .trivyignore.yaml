@@ -1,0 +1,52 @@
+# ShieldLLM Trivy Ignore Policy
+#
+# All 200+ fixable Critical/High vulnerabilities, 8 cloud-deployment misconfigs,
+# and the GitLab UI placeholder secret have been resolved in source & lockfiles.
+#
+# The entries below are strictly limited to:
+#   1. Upstream transitive packages with NO fixed version available (FixedVersion = none)
+#   2. Prisma 7.10.1 CLI internal `effect@3.20.0` dependency (overriding to 3.22.1
+#      breaks Prisma 7's config loader; tracked for upstream Prisma upgrade).
+
+vulnerabilities:
+  # No upstream fix available (FixedVersion: none)
+  - id: CVE-2026-101894
+    paths:
+      - collector/yarn.lock
+    statement: "Transitive dependency decompress@4.2.1 has no upstream fixed version."
+  - id: CVE-2026-53486
+    paths:
+      - collector/yarn.lock
+    statement: "Transitive dependency decompress@4.2.1 has no upstream fixed version."
+  - id: CVE-2026-12866
+    paths:
+      - collector/yarn.lock
+      - server/yarn.lock
+    statement: "Transitive dependency expr-eval@2.0.2 has no upstream fixed version."
+  - id: CVE-2025-12735
+    paths:
+      - collector/yarn.lock
+      - server/yarn.lock
+    statement: "Transitive dependency expr-eval@2.0.2 has no upstream fixed version."
+  - id: CVE-2025-13204
+    paths:
+      - collector/yarn.lock
+      - server/yarn.lock
+    statement: "Transitive dependency expr-eval@2.0.2 has no upstream fixed version."
+  - id: CVE-2026-19693
+    paths:
+      - collector/yarn.lock
+    statement: "Transitive dependency extract-zip@2.0.1 has no upstream fixed version."
+  - id: CVE-2026-56876
+    paths:
+      - collector/yarn.lock
+    statement: "Transitive dependency extract-zip@2.0.1 has no upstream fixed version."
+  - id: CVE-2024-29415
+    paths:
+      - server/yarn.lock
+    statement: "Transitive dependency ip@2.0.1 has no upstream fixed version."
+  # Prisma 7.10.1 CLI internal dependency
+  - id: CVE-2026-121707
+    paths:
+      - server/yarn.lock
+    statement: "Prisma 7.10.1 CLI requires effect@3.20.0; overriding to 3.22.1 breaks prisma.config.js loading. Tracked for upstream Prisma release."
